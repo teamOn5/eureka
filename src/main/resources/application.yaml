@@ -11,3 +11,7 @@ eureka:
     fetch-registry: false
     service-url:
       defaultZone: http://localhost:8761/eureka/
+  server:
+    # 로컬에서는 멈춘 프로세스를 남기지 않는다. 갱신이 끊긴 인스턴스는 임대 시간이 지나면 제거된다.
+    enable-self-preservation: false
+    eviction-interval-timer-in-ms: 5000
