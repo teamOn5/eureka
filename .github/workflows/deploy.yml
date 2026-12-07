@@ -46,8 +46,10 @@ jobs:
           username: ubuntu
           key: ${{ secrets.EC2_SSH_KEY }}
           script: |
+            set -e
             cd ~/infra-backend
-            curl -s -O https://raw.githubusercontent.com/teamOn5/infra/main/backend-server/docker-compose.apps.yml
+            # infra 레포는 private 이라 curl 로 받으면 404 문서로 덮어쓴다. EC2 에 올려 둔 파일을 쓴다.
+            docker compose -f docker-compose.apps.yml config --quiet
             export DOCKER_USERNAME=${{ secrets.DOCKER_USERNAME }}
             export IMAGE_TAG=${{ github.sha }}
             docker compose -f docker-compose.apps.yml pull ${{ env.SERVICE_NAME }}
